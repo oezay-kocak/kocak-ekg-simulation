@@ -22,7 +22,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the loopback address printed by Vite. Choose **Szenario**, prepare a fictional case and explore the display and scenario controls. The app interface is in German. To build production web assets, run `pnpm build`. The Electron desktop build is a separate target.
+Open the loopback address printed by Vite. Choose **Scenario**, prepare a fictional case and explore the display and scenario controls. The portfolio interface opens in English. To build production web assets, run `pnpm build`. The Electron desktop build is a separate target.
 
 ## Project notes
 

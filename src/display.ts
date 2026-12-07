@@ -1,3 +1,4 @@
+import {translateUi} from './english-ui.ts';
 import {trendWindow,trendScale,trendDisplay,trendText,trendTime,trendUnit} from '../electron/trend-print.mjs';
 import {cprDepth} from './cpr.ts';
 import { Application, Graphics, Text, Container, Rectangle } from 'pixi.js';
@@ -37,6 +38,7 @@ export class Display {
   }
   private softLabels=Array<string>(7).fill('');
   private text(value:string,x:number,y:number,size=16,color=C.ink,bold=false) {
+    value=translateUi(value);
     if(y>=570&&y<600&&x>=0&&x<800)this.softLabels[Math.floor(x/(800/7))]=value;
     let t=this.pool[this.used];
     if(!t) {t=new Text({text:value,style:{fontFamily:'Arial',fontSize:size,fill:color}});this.pool.push(t);this.labels.addChild(t);}
