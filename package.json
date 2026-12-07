@@ -1,0 +1,52 @@
+{
+  "name": "kocak-ekg-simulation",
+  "version": "0.36.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent vital monitor and scenario simulation for software training only",
+  "author": "Özay Kocak",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "start": "electron .",
+    "desktop": "pnpm build && electron .",
+    "package": "pnpm build && electron-builder --win portable --x64",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "jspdf": "^4.2.1",
+    "pixi.js": "^8.14.0",
+    "svg2pdf.js": "^2.9.0"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12",
+    "node-forge": "^1.4.3",
+    "playwright-core": "^1.56.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
+  },
+  "build": {
+    "appId": "local.kocak.ekg.simulation",
+    "productName": "Kocak EKG Simulation",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": "portable",
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "Kocak-EKG-Simulation-${version}-Windows.exe"
+    }
+  },
+  "packageManager": "pnpm@11.25.0"
+}

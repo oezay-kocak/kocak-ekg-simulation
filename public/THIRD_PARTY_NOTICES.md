@@ -1,0 +1,11 @@
+# Third-party material and release scope
+
+## PTB-XL included recordings
+
+The four selected PTB-XL v1.0.3 traces remain in the public candidate under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source and recommended citation](https://physionet.org/content/ptb-xl/1.0.3/). See [the complete packaged attribution](ptb-xl-NOTICE.txt) for record IDs, subset and encoding details. The vignette and the scripted exercise vitals are separate from the source trace.
+
+## Rhythm analysis and development sources
+
+The retained analysis is experimental and not clinically validated. The earlier project’s data credits are retained in assets/NOTICE.txt. Known sources used for development or evaluation include [VFDB](https://physionet.org/content/vfdb/1.0.0/), [AFDB](https://physionet.org/content/afdb/1.0.0/), [CUDB](https://physionet.org/content/cudb/1.0.0/), [Challenge 2015](https://physionet.org/content/challenge-2015/1.0.0/), [LTAFDB](https://physionet.org/content/ltafdb/1.0.0/), [MITDB](https://physionet.org/content/mitdb/1.0.0/) and [NSRDB](https://physionet.org/content/nsrdb/1.0.0/), each under [ODC Attribution 1.0](https://opendatacommons.org/licenses/by/1-0/), and [Cardially v1](https://data.mendeley.com/datasets/wpr5nzyn2z/1) under CC BY 4.0. Coverage and data roles vary by model. Raw data from these development/evaluation sets are not included.
+
+The two supplemental experimental models (morphology and spectrum) are original fitted tree ensembles informed by reviewed CUDB/VFDB signal windows and interval labels. Source for provenance: Figuera et al., [PLOS ONE 11(7): e0159654](https://doi.org/10.1371/journal.pone.0159654). The publication’s CC BY statement is for the article and is not asserted here as permission to use separate corpus/annotation downloads. The separate downloads, raw reviewed waveform files and revised annotation tables are not part of this distribution. Inclusion of the numerical models does not imply a licence for those downloads. No copied manufacturer materials are included. DejaVu Sans is distributed under [its accompanying license](DEJAVU-LICENSE.txt). Third-party software retains its applicable license and copyright notices; this file does not grant a license to the application source. No affiliation, endorsement, diagnosis, monitoring of patients or therapeutic use is implied.

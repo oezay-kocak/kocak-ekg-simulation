@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Kocak EKG Simulation",
+  "short_name": "EKG Simulation",
+  "lang": "de",
+  "start_url": "./?touch=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1c2a34",
+  "theme_color": "#1c2a34",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

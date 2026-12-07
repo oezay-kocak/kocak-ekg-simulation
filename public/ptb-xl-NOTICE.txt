@@ -1,0 +1,15 @@
+PTB-XL reference ECGs included in Kocak EKG Simulation
+
+Wagner, P., Strodthoff, N., Bousseljot, R., Samek, W., & Schaeffter, T. (2022).
+PTB-XL, a large publicly available electrocardiography dataset, version 1.0.3.
+PhysioNet. https://doi.org/10.13026/kfzx-aw45
+https://physionet.org/content/ptb-xl/1.0.3/
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Source IDs: 13913, 79, 14965, 5856.
+The app packages the unchanged WFDB 500 Hz signal samples as base64 with a
+subset of the SCP-ECG annotations. It converts microvolts to millivolts and
+uses a separate training display/print filter. Vignettes and comparative
+teaching notes were added for the simulator. The source files, annotations,
+and derived simulator displays are for training in this application.

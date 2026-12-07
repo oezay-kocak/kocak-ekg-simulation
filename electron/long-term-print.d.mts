@@ -1,0 +1,10 @@
+import type {LongTermHeader,ChunkInfo} from '../src/long-term.ts';
+export type LzPrintChunk=ChunkInfo&{uv:number[]|null};
+export type LzPrintJob={schema:1;profile:string;source:'synthetic-training';mission:LongTermHeader;startMs:number;endMs:number;zoom:number;createdIso:string;chunks:LzPrintChunk[]};
+export const LZ_PRINT_PROFILE:string;
+export function lzChunkDigest(c:LzPrintChunk):string;
+export function validateLzPrint(j:unknown):j is LzPrintJob;
+export function lzPrintPlan(j:LzPrintJob):{widthMm:188;heightMm:106;rows:4;rowMm:160;millimetersPerMv:10;spanMs:number};
+export function lzPrintSamples(j:LzPrintJob):{values:(number|null)[];sources:number[]};
+export function lzPrintSvg(j:LzPrintJob):string;
+export function lzPrintHtml(j:LzPrintJob):string;

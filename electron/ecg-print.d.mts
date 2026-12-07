@@ -1,0 +1,15 @@
+import type { DiagnosticRecord } from '../src/diagnostic.ts';
+export type PrintSettings={speed:25|50;format:'2x6'|'4x3';duration:number;order:'classic'|'cabrera';copy:boolean};
+export type PrintTrend={startMs:number;endMs:number;count:number;complete:boolean;hr:number|null;spo2:number|null;pulse:number|null;co2:number|null;respiration:number|null;nibp:{systolic:number;diastolic:number;time:number}|null};
+export type PrintJob={record:DiagnosticRecord;settings:PrintSettings;trend:PrintTrend;requestedAt:number;requestedIso:string};
+export type PdfResult={status:'saved';pdfSha256:string;recordSha256:string;bytes:number}|{status:'cancelled'};
+export type PrintReceipt={id:string;profile:string;recordId:string;requestedAt:number;requestedIso:string;completedAt:number;settings:PrintSettings;trend:PrintTrend;pdfSha256:string;recordSha256:string;bytes:number};
+export const PRINT_PROFILE:string;
+export const PRINT_LEADS:string[];
+export function defaultPrintSettings():PrintSettings;
+export function validatePrintSettings(value:unknown):value is PrintSettings;
+export function validatePrintTrend(value:unknown):value is PrintTrend;
+export function validatePrintJob(value:unknown):value is PrintJob;
+export function printPlan(job:PrintJob):{heightMm:106;widthMm:number;millimetersPerMv:10;perBlock:number;copies:number;blocks:{index:number;x:number;plotX:number;plotMm:number;startFrame:number;endFrame:number;leads:{label:string;channel:number;polarity:number}[]}[]};
+export function printSvg(job:PrintJob):string;
+export function printHtml(job:PrintJob):string;

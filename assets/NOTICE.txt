@@ -1,0 +1,50 @@
+Kocak EKG Simulation - historical model development notes
+
+The signal-only rhythm model was developed using public PhysioNet data:
+MIT-BIH Malignant Ventricular Ectopy Database 1.0.0,
+https://physionet.org/content/vfdb/1.0.0/ , DOI 10.13026/C22P44.
+Greenwald SD. Development and analysis of a ventricular fibrillation detector.
+MIT, 1986. Albrecht P, Moody G, Mark R.
+
+MIT-BIH Atrial Fibrillation Database 1.0.0,
+https://physionet.org/content/afdb/1.0.0/ , DOI 10.13026/C2MW2D.
+Moody GB, Mark RG. A new method for detecting atrial fibrillation using
+R-R intervals. Computers in Cardiology 10:227-230 (1983).
+
+External evaluation: CU Ventricular Tachyarrhythmia Database 1.0.0,
+https://physionet.org/content/cudb/1.0.0/ , DOI 10.13026/C2X59M.
+Nolle FM et al. CREI-GARD, a new concept in computerized arrhythmia monitoring
+systems. Computers in Cardiology 13:515-518 (1986).
+
+The VF-specific model also uses known CUDB and Challenge2015 development data.
+Challenge2015: Clifford GD et al. Reducing false arrhythmia alarms in the ICU.
+Computing in Cardiology 2015:273-276.
+https://physionet.org/content/challenge-2015/1.0.0/
+
+Reference datasets (roles vary by version; see validation reports):
+Long-Term AF Database, Petrutiu S, Sahakian AV, Swiryn S. Europace 9:466-470 (2007).
+Annotations by MEDICALgorithmics Ltd, coordinated by Michal Tadeusiak.
+https://physionet.org/content/ltafdb/1.0.0/
+MIT-BIH Normal Sinus Rhythm Database: https://physionet.org/content/nsrdb/1.0.0/
+Cardially, Benini S et al. Data in Brief 34:106635 (2021).
+https://doi.org/10.17632/wpr5nzyn2z.1 , data CC BY4.0.
+The final VF test uses digitized pre-shock paper traces, not native digital ECG.
+
+Data license: Open Data Commons Attribution License v1.0,
+https://opendatacommons.org/licenses/by/1-0/
+No training corpus described in this notice is redistributed. Four separately licensed PTB-XL reference recordings are included; see public/ptb-xl-NOTICE.txt.
+Version 0.4 additionally uses designated Cardially training patients and
+known first40 LTAFDB records for development. Cardially hash0 test patients,
+LTAFDB numerical ranks41..60, and CUDB cu26..35 remain excluded from fitting.
+
+The independently implemented model produces experimental rhythm hints
+and makes substantial errors on real reference data. It is not a clinical
+diagnostic system, validated device algorithm, or shock advisory system.
+No corpuls, Masimo, HES or Glasgow proprietary analysis code is used.
+The simulation is independent of the device manufacturer.
+
+Version0.4 uses designated Cardially non-test patients for training; SHA256(patient ID) mod5==0 patients are never fitted. New AF tests are LTAFDB record ranks41..60. CUDB cu26..35 remain excluded from fitting. Cross-domain VF regression persists; see V4_VALIDATION.md in source project.
+
+VF research November2026: three unsuccessful candidates were rejected; the deployed model then remained version0.4. Additional evaluation used MIT-BIH Arrhythmia Database record207 (ventricular flutter, one patient) and LTAFDB ranks61..84. Neither was fitted. No new clinical validation or improved VF detector is claimed. See V5_VALIDATION.md in the source project.
+
+Version0.6 retains the deployed0.4 core and adds causal16s RF/SVM confirmation. The additional RF and RBF SVM use only original designated development patients. CU26..35, Cardially hash0, LTAFDB ranks41..84, MIT-BIH207 and NSRDB were never fitted. These are known, repeatedly evaluated benchmarks, not pristine external validation. Observed improvements are small and the model still misses many VF/VFL windows. No additional false-positive windows or lost previous VF/AF positives were observed in the stated V6 checks. No clinical reliability or guarantee outside these signals is claimed. See V6_VALIDATION.md in source.

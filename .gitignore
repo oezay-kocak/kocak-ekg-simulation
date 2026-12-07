@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-ipad/
+release/
+.cache/
+*.log
+.local-profile/
+artifacts/
