@@ -13,16 +13,27 @@ A local vital-monitor training simulator built with TypeScript, PixiJS and Elect
 
 ![Scenario workspace showing settings for synthetic virtual sensor connections](docs/images/scenario-workspace.png)
 
-## Run from source
+## Two-minute reviewer path
 
-Use the Node.js version supported by the pinned toolchain and pnpm. From the project root:
+Use **Node.js 24.22.3** (see [.node-version](.node-version)) and **pnpm 11.25.0**. From a fresh checkout, the browser preview needs no Electron window, Windows installer, account, or medical equipment. With Node installed:
 
-```sh
+~~~sh
+npm install --global pnpm@11.25.0
 pnpm install --frozen-lockfile
 pnpm dev
-```
+~~~
 
-Open the loopback address printed by Vite. Choose **Scenario**, prepare a fictional case and explore the display and scenario controls. The portfolio interface opens in English. To build production web assets, run `pnpm build`. The Electron desktop build is a separate target.
+Open the loopback address printed by Vite. Choose **Scenario**, select a fictional case, then return to the simulated monitor. Connect or disconnect a virtual sensor to see how the display changes. For a first review, stay with the synthetic scenario; the reference recordings and experimental rhythm hints are separate.
+
+Run the same source checks as the [verification workflow](.github/workflows/verify.yml):
+
+~~~sh
+pnpm test
+pnpm build
+~~~
+
+The tests cover selected signal, session-runner and reference recording behavior. The build checks TypeScript and generates the browser assets. These are not clinical validation, and CI does not produce a Windows executable. The separate Electron desktop target is available from source with **pnpm desktop**.
+
 
 ## Project notes
 
@@ -33,6 +44,6 @@ The application and its bundled material do not share a single licence. Keep the
 
 ## Scope of this edition
 
-This edition includes the simulator’s complete workflow, the four attributed PTB-XL reference cases and the experimental numerical rhythm-analysis models. The linked research datasets and revised annotation files used during development are not redistributed. The code and the data served with it do not share one blanket licence. Experimental rhythm hints are for software demonstration only; no diagnosis or clinical inference is intended.
+This edition keeps three things distinct: fully synthetic scenarios, four attributed PTB-XL reference recordings, and experimental numerical rhythm-analysis models. The models are demonstrations, not validated classifiers. The separate research datasets and revised annotation files used during development are not redistributed. The credits document records their provenance; it does not establish a right to redistribute those underlying source materials or grant a blanket licence to the code or bundled data.
 
 See the [third-party material and credits](public/THIRD_PARTY_NOTICES.md) and [PTB-XL attribution](public/ptb-xl-NOTICE.txt).

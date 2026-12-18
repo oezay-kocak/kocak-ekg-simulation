@@ -1,4 +1,7 @@
 allowBuilds:
-  electron: true
-  electron-winstaller: set this to true or false
+  # Source verification uses esbuild. Electron is needed only for the desktop target.
   esbuild: true
+  electron: true
+  core-js: false
+  # The repository packages a portable executable, not a Squirrel installer.
+  electron-winstaller: false
